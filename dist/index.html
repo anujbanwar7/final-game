@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#150d2d">
+ <title>Snooze Monster — Midnight Debugger</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <div class="arcade">
+  <header class="top">
+   <div class="brand"><span class="brand-mark">✦</span><b>SNOOZE<span> MONSTER</span></b></div>
+   <div class="top-actions"><span class="best">BEST <strong id="best">00000</strong></span><button class="icon" id="sound" aria-label="Toggle sound" title="Toggle sound">♫</button><button class="icon" id="pause" aria-label="Pause or resume" title="Pause">Ⅱ</button></div>
+  </header>
+  <main class="machine">
+   <div class="hud" id="hud">
+    <div class="hud-cell"><span class="hud-label">LIVES</span><span class="hearts" id="hearts">♥ ♥ ♥</span></div>
+    <div class="hud-cell level-cell"><span class="hud-label">LEVEL <span id="levelNumber">01</span> / 05</span><strong id="levelName">Study Guardian</strong></div>
+    <div class="hud-cell"><span class="hud-label">STARS</span><strong class="gold" id="stars">★ 0/3</strong></div>
+    <div class="hud-cell"><span class="hud-label">TIME</span><strong id="timer">02:30</strong></div>
+    <div class="hud-cell power-cell"><span class="hud-label">ABILITY</span><strong id="powerStatus">DOUBLE JUMP</strong></div>
+    <div class="hud-cell score-cell"><span class="hud-label">SCORE</span><strong id="score">00000</strong></div>
+   </div>
+   <div class="screen" id="screen">
+    <canvas id="game" width="960" height="540" aria-label="Snooze Monster game world"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="notice hidden" id="notice" aria-live="polite"></div>
+    <div id="objective" class="objective hidden"><span class="objective-icon">⌘</span><span><b>REACH THE COMPUTER</b><small>Jump across platforms and debug the C++ code.</small></span></div>
+    <div class="overlay" id="menu">
+     <div class="menu-inner">
+      <div class="moon-tag"><span>✦</span> MIDNIGHT DEBUGGER <span>✦</span></div>
+      <h1><span>SNOOZE</span><span>MONSTER</span></h1>
+      <p>Outrun sleep. Fix the code.</p>
+      <button class="primary play" id="play"><span class="play-triangle">▶</span> START GAME</button>
+      <div class="menu-actions"><button id="how">HOW TO PLAY</button><button id="leader">HIGH SCORE</button></div>
+      <div class="level-dots" aria-label="Five levels"><i></i><i></i><i></i><i></i><i></i><span>5 LEVELS · C++ CHALLENGES</span></div>
+     </div>
+    </div>
+    <div class="modal hidden" id="dialog" role="dialog" aria-modal="true" aria-label="Game message"><div class="modal-panel" id="dialogContent"></div></div>
+    <div class="modal hidden" id="terminal" role="dialog" aria-modal="true" aria-labelledby="puzzleTitle">
+      <div class="terminal-panel">
+       <div class="terminal-top"><span class="terminal-lights"><i></i><i></i><i></i></span><span>DEBUG CONSOLE</span><button class="close" id="closeTerminal" aria-label="Close debugger">×</button></div>
+       <div class="terminal-body">
+        <div class="terminal-heading"><div><span id="puzzleLevel" class="eyebrow"></span><h2 id="puzzleTitle"></h2></div><span class="error-tag" id="puzzleBug">ERROR</span></div>
+        <p id="goal" class="goal"></p>
+        <div class="editor"><div class="file-tab" id="filename">main.cpp</div><div class="editor-main"><pre id="lineNumbers" aria-hidden="true"></pre><textarea id="code" aria-label="Edit C++ code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div></div>
+        <div class="output-box" aria-live="polite" id="output"><span class="output-prompt">›</span> Make the small correction, then check your code.</div>
+        <div class="terminal-buttons"><button id="hint" class="secondary">✦ HINT</button><button id="resetCode" class="secondary">RESET</button><button id="checkCode" class="primary">▶ CHECK CODE</button></div>
+       </div>
+      </div>
+    </div>
+   </div>
+   <footer class="controls">
+    <div class="control-group"><button class="key-btn" id="left" aria-label="Move left">←</button><button class="key-btn" id="right" aria-label="Move right">→</button><span class="control-label">MOVE<br><small>A / D or arrows</small></span></div>
+    <div class="progress" id="progress"><span>LEVELS</span><div class="progress-track"><i class="active">1</i><i>2</i><i>3</i><i>4</i><i>5</i></div></div>
+    <div class="control-group right-controls"><span class="control-label">JUMP<br><small>Space / W / ↑ twice</small></span><button class="key-btn" id="jump" aria-label="Jump">↑</button><button class="key-btn interact" id="interact" aria-label="Interact with computer">E</button></div>
+   </footer>
+  </main>
+  <div class="bottom"><span>✦ COLLECT STARS <span class="divider-dot">/</span> AVOID DISTRACTIONS <span class="divider-dot">/</span> FIX THE BUG</span><span>ENTER / E TO INTERACT • ESC TO PAUSE</span></div>
+ </div>
+ <script type="module" src="game.js"></script>
+</body>
+</html>

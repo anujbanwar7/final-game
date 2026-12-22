@@ -1,0 +1,6 @@
+{
+  "name":"snooze-monster","version":"1.0.0","private":true,"type":"module",
+  "scripts":{"start":"node server.mjs","build":"node scripts/build.mjs","test":"node --test tests/*.test.mjs"},
+  "engines":{"node":">=22.13.0"},
+  "dependencies":{"express":"^5.1.0"}
+}
